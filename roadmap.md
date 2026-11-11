@@ -3,6 +3,6 @@
 - [ ] Luxury dark design system + shared header tabs/footer
 - [ ] Pages: Lobby, Menu, Gallery, About, Contact
 - [ ] Admin gear: passcode, video upload (muted loop hero), menu name/price editor
-- [ ] Use owner's uploaded photos in gallery (more photos coming from owner)
+- [ ] Use only owner photos (no AI images); gallery left empty until owner adds photos (blocked on owner)
 - [ ] Owner to set admin passcode (blocked on owner)
 - [ ] Real Facebook/Instagram/Grubhub/Uber Eats links (blocked on owner)
