@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794366424095,
+      "tag": "0000_create_menu_and_site_settings",
+      "breakpoints": true
+    }
+  ]
+}
