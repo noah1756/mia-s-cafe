@@ -33,7 +33,7 @@ function AboutPage() {
       <PageIntro eyebrow="Our story" script="About us" title="Welcome to Mia's Caffé" />
 
       <section className="section-luxe">
-        <div className="container-luxe grid items-center gap-16 md:grid-cols-2 md:gap-20">
+        <div className="container-luxe grid items-center gap-10 md:grid-cols-2 md:gap-16">
           <div className="card-luxe overflow-hidden p-2">
             <img
               src={omelette.url}
@@ -44,7 +44,7 @@ function AboutPage() {
               className="aspect-square w-full rounded-xl object-cover"
             />
           </div>
-          <div className="flex flex-col gap-8 text-center md:text-left">
+          <div className="flex flex-col gap-5 text-center md:text-left">
             <p className="eyebrow">Breakfast to dinner</p>
             <h2 className="text-4xl leading-tight sm:text-5xl">Any time of day, made like home.</h2>
             <div className="hairline max-w-[8rem] md:mx-0 mx-auto" />
@@ -59,11 +59,11 @@ function AboutPage() {
       </section>
 
       <section className="section-luxe border-t border-border bg-card/30">
-        <div className="container-luxe flex flex-col gap-16">
+        <div className="container-luxe flex flex-col gap-10">
           <SectionHeading eyebrow="Good to know" title="Before you visit" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {DETAILS.map((d) => (
-              <div key={d.title} className="card-luxe flex flex-col items-center gap-4 p-10 text-center">
+              <div key={d.title} className="card-luxe flex flex-col items-center gap-3 p-7 text-center">
                 <d.icon className="h-6 w-6 text-primary" />
                 <p className="font-display text-2xl">{d.title}</p>
                 <p className="text-sm leading-relaxed text-muted-foreground">{d.text}</p>

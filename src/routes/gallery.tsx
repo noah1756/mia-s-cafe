@@ -23,7 +23,7 @@ function GalleryPage() {
       <PageIntro eyebrow="A look inside" script="Gallery" title="Moments from Mia's" />
       <section className="section-luxe">
         <div className="container-luxe flex justify-center">
-          <div className="card-luxe flex w-full max-w-xl flex-col items-center gap-6 px-8 py-20 text-center">
+          <div className="card-luxe flex w-full max-w-xl flex-col items-center gap-4 px-7 py-12 text-center">
             <span className="grid h-14 w-14 place-items-center rounded-full border border-primary/40 text-primary">
               <ImageIcon className="h-6 w-6" />
             </span>
