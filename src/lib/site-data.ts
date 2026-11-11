@@ -18,7 +18,34 @@ export const CAFE = {
   },
 } as const;
 
-export const MENU_CATEGORIES = ["Breakfast", "Mexican Favorites", "Lunch & Sides", "Drinks"] as const;
+export const MENU_CATEGORIES = [
+  "Hot & Cold Beverages",
+  "Breakfast Specials & Platters",
+  "Breakfast Sandwiches",
+  "Three-Egg Omelets",
+  "Griddle Sweets",
+  "Breakfast Sides & Meats",
+  "Appetizers & Quick Bites",
+  "Fresh Salads",
+  "Lunch & Dinner",
+  "Burgers",
+  "Hot Subs, Cold Subs & Paninis",
+  "Authentic Mexican Kitchen",
+  "Sizzling Fajitas",
+  "Bakery Counter & Desserts",
+  "Sushi",
+] as const;
+
+/** Short notes printed under a menu section heading. */
+export const CATEGORY_NOTES: Record<string, string> = {
+  "Hot & Cold Beverages": "You are welcome to bring your own beverages!",
+  "Three-Egg Omelets": "Served with home fries & toast.",
+  Burgers: "Served with French fries.",
+  Sushi: "Only on Friday – Sunday. Ask about today's rolls.",
+};
+
+/** Sections shown even with no items listed yet. */
+const ALWAYS_SHOWN = new Set(["Sushi"]);
 
 export type MenuItem = {
   id: string;
@@ -40,7 +67,7 @@ export function groupMenu(items: MenuItem[]): { category: string; items: MenuIte
         .filter((i) => i.category === category)
         .sort((a, b) => a.sort_order - b.sort_order),
     }))
-    .filter((g) => g.items.length > 0);
+    .filter((g) => g.items.length > 0 || ALWAYS_SHOWN.has(g.category));
 }
 
 export const REVIEWS = [

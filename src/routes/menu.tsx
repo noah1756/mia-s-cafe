@@ -4,15 +4,15 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { PageIntro } from "@/components/site/SectionHeading";
 import { siteContentQuery } from "@/lib/site.functions";
-import { CAFE, groupMenu } from "@/lib/site-data";
+import { CAFE, CATEGORY_NOTES, groupMenu } from "@/lib/site-data";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
       { title: "Menu — Mia's Caffé, Mays Landing NJ" },
-      { name: "description", content: "Breakfast classics, Mexican favorites, lunch and drinks at Mia's Caffé in Mays Landing, NJ." },
+      { name: "description", content: "Breakfast, lunch, dinner and an authentic Mexican kitchen at Mia's Caffé in Mays Landing, NJ. Sushi Friday–Sunday." },
       { property: "og:title", content: "The Menu at Mia's Caffé" },
-      { property: "og:description", content: "Chilaquiles, pernil, empanadas, pancakes, horchata and more." },
+      { property: "og:description", content: "Omelets, burgers, salads, fajitas, quesadillas, tres leches and more." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,15 +20,36 @@ export const Route = createFileRoute("/menu")({
   component: MenuPage,
 });
 
+function slug(text: string) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
 function MenuPage() {
   const { data } = useSuspenseQuery(siteContentQuery);
   const groups = groupMenu(data.menu);
 
   return (
     <>
-      <PageIntro eyebrow="Breakfast to dinner" script="Menu" title="Made with love, served all day">
+      <PageIntro eyebrow="Breakfast · Lunch · Dinner" script="Menu" title="Fresh food, classic favorites & authentic Mexican cuisine">
         Ask about today&apos;s specials board.
       </PageIntro>
+
+      {groups.length > 1 && (
+        <nav aria-label="Menu sections" className="border-b border-border py-6">
+          <ul className="container-luxe flex max-w-3xl flex-wrap justify-center gap-2">
+            {groups.map((g) => (
+              <li key={g.category}>
+                <a
+                  href={`#${slug(g.category)}`}
+                  className="inline-flex h-9 items-center rounded-full border border-border px-4 text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground transition hover:border-primary hover:text-primary"
+                >
+                  {g.category}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <section className="section-luxe">
         <div className="container-luxe flex max-w-3xl flex-col gap-14">
@@ -37,10 +58,13 @@ function MenuPage() {
             <p className="text-center text-muted-foreground">Our menu is being updated — please call us.</p>
           )}
           {groups.map((group) => (
-            <div key={group.category} className="flex flex-col gap-4">
+            <div key={group.category} id={slug(group.category)} className="flex scroll-mt-32 flex-col gap-4">
               <div className="flex flex-col items-center gap-3 text-center">
                 <h2 className="text-4xl sm:text-5xl">{group.category}</h2>
                 <div className="hairline max-w-[8rem]" />
+                {CATEGORY_NOTES[group.category] && (
+                  <p className="text-sm italic text-primary/90">{CATEGORY_NOTES[group.category]}</p>
+                )}
               </div>
               <ul className="flex flex-col">
                 {group.items.map((item) => (
