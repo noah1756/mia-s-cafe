@@ -75,7 +75,7 @@ function MenuPage() {
           <p className="font-script text-5xl leading-tight sm:text-6xl"><span className="text-gold">Hungry?</span></p>
           <p className="font-display text-3xl">Call ahead and we&apos;ll have it ready.</p>
           <Button asChild variant="luxe" size="xl">
-            <a href={CAFE.phoneHref}>Call {CAFE.phoneDisplay}</a>
+            <a href={CAFE.phoneHref} target="_blank" rel="noreferrer">Call {CAFE.phoneDisplay}</a>
           </Button>
         </div>
       </section>
