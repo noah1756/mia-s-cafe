@@ -10,7 +10,7 @@ export function Logo({ className, size = "md" }: { className?: string; size?: "m
     >
       <span
         className={cn(
-          "relative font-script text-gold",
+          "relative font-script leading-tight text-gold",
           size === "lg" ? "text-[5.5rem] sm:text-[8rem]" : "text-[2.4rem]",
         )}
       >

@@ -53,9 +53,9 @@ export function AdminGear() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open admin panel"
-        className="fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center rounded-full border border-border bg-card/70 text-muted-foreground opacity-50 backdrop-blur transition hover:rotate-45 hover:text-primary hover:opacity-100 focus-visible:opacity-100"
+        className="fixed bottom-3 right-0.5 z-40 grid h-6 w-6 place-items-center rounded-full bg-card/80 text-muted-foreground opacity-40 sm:bottom-5 sm:right-4 sm:h-9 sm:w-9 backdrop-blur transition hover:rotate-45 hover:text-primary hover:opacity-100 focus-visible:opacity-100"
       >
-        <Settings className="h-5 w-5" />
+        <Settings className="h-4 w-4" />
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[92svh] w-[calc(100%-1.5rem)] max-w-xl gap-0 overflow-y-auto rounded-2xl border-border bg-card p-0">

@@ -116,14 +116,15 @@ export const saveMenu = createServerFn({ method: "POST" })
     const counters: Record<string, number> = {};
     const now = new Date().toISOString();
     const rows: TablesInsert<"menu_items">[] = data.items.map((i) => {
-      counters[i.category] = (counters[i.category] ?? 0) + 1;
+      const position = (counters[i.category] ?? 0) + 1;
+      counters[i.category] = position;
       return {
         ...(i.id ? { id: i.id } : {}),
         category: i.category,
         name: i.name,
         price: i.price,
         description: i.description,
-        sort_order: counters[i.category],
+        sort_order: position,
         updated_at: now,
       };
     });

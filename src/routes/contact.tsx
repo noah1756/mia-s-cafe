@@ -28,19 +28,19 @@ function ContactPage() {
       </PageIntro>
 
       <section className="section-luxe">
-        <div className="container-luxe grid gap-8 md:grid-cols-3">
-          <a href={CAFE.phoneHref} className="card-luxe flex flex-col items-center gap-4 p-10 text-center transition hover:border-primary/60">
+        <div className="container-luxe grid gap-4 md:grid-cols-3">
+          <a href={CAFE.phoneHref} className="card-luxe flex flex-col items-center gap-3 p-7 text-center transition hover:border-primary/60">
             <Phone className="h-6 w-6 text-primary" />
             <p className="eyebrow">Call</p>
             <p className="font-display text-3xl">{CAFE.phoneDisplay}</p>
           </a>
-          <a href={CAFE.mapsUrl} target="_blank" rel="noreferrer" className="card-luxe flex flex-col items-center gap-4 p-10 text-center transition hover:border-primary/60">
+          <a href={CAFE.mapsUrl} target="_blank" rel="noreferrer" className="card-luxe flex flex-col items-center gap-3 p-7 text-center transition hover:border-primary/60">
             <MapPin className="h-6 w-6 text-primary" />
             <p className="eyebrow">Visit</p>
             <p className="font-display text-2xl">{CAFE.street}</p>
             <p className="text-sm text-muted-foreground">{CAFE.cityLine}</p>
           </a>
-          <div className="card-luxe flex flex-col items-center gap-4 p-10 text-center">
+          <div className="card-luxe flex flex-col items-center gap-3 p-7 text-center">
             <Clock className="h-6 w-6 text-primary" />
             <p className="eyebrow">Hours</p>
             {CAFE.hours.map((h) => (
@@ -53,8 +53,8 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="pb-28 sm:pb-40">
-        <div className="container-luxe flex flex-col gap-16">
+      <section className="pb-16 sm:pb-24">
+        <div className="container-luxe flex flex-col gap-8">
           <div className="card-luxe overflow-hidden p-2">
             <iframe
               title="Map to Mia's Caffé"
@@ -64,7 +64,7 @@ function ContactPage() {
               className="h-80 w-full rounded-xl border-0 grayscale invert-[0.9] hue-rotate-180 sm:h-[28rem]"
             />
           </div>
-          <div className="flex flex-col items-center gap-6">
+          <div className="flex flex-col items-center gap-4">
             <Button asChild variant="luxe" size="xl">
               <a href={CAFE.mapsUrl} target="_blank" rel="noreferrer">Get Directions</a>
             </Button>
