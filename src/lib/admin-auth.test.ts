@@ -26,6 +26,6 @@ describe("menu grouping", () => {
       item("Breakfast", "Chilaquiles", 1),
     ]);
     expect(groups.map((g) => g.category)).toEqual(["Breakfast", "Drinks"]);
-    expect(groups[0].items.map((i) => i.name)).toEqual(["Chilaquiles", "Pancakes"]);
+    expect(groups[0]?.items.map((i) => i.name)).toEqual(["Chilaquiles", "Pancakes"]);
   });
 });

@@ -74,6 +74,6 @@ export const REVIEWS = [
 export function toBrowserMediaUrl(pathOrUrl: string | null): string | null {
   if (!pathOrUrl) return null;
   if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
-  const base = (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? "";
+  const base = (import.meta.env["VITE_SUPABASE_URL"] as string | undefined) ?? "";
   return `${base.replace(/\/$/, "")}${pathOrUrl}`;
 }
