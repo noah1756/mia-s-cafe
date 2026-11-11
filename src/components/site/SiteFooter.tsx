@@ -1,5 +1,11 @@
+import { Facebook, Instagram, MapPin } from "lucide-react";
 import { CAFE } from "@/lib/site-data";
 import { Logo } from "./Logo";
+
+const SOCIAL = [
+  { label: "Facebook", href: CAFE.links.facebook, Icon: Facebook },
+  { label: "Instagram", href: CAFE.links.instagram, Icon: Instagram },
+] as const;
 
 export function SiteFooter() {
   return (
@@ -22,14 +28,40 @@ export function SiteFooter() {
             </p>
           ))}
         </div>
-        <div className="flex gap-8 text-xs uppercase tracking-[0.3em]">
-          <a href={CAFE.links.facebook} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary">
-            Facebook
-          </a>
-          <a href={CAFE.links.instagram} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary">
-            Instagram
-          </a>
+
+        <div className="card-luxe w-full max-w-2xl overflow-hidden p-1.5">
+          <iframe
+            title="Map to Mia's Caffé"
+            src={CAFE.mapsEmbed}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-56 w-full rounded-xl border-0 grayscale invert-[0.9] hue-rotate-180 sm:h-64"
+          />
         </div>
+        <a
+          href={CAFE.mapsUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-primary hover:text-primary-glow"
+        >
+          <MapPin className="h-4 w-4" /> Get directions
+        </a>
+
+        <div className="grid w-full max-w-sm grid-cols-2 gap-3">
+          {SOCIAL.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-primary/50 bg-background/60 px-4 text-xs font-medium uppercase tracking-[0.2em] text-foreground shadow-luxe transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground active:translate-y-0 active:scale-[0.98]"
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              {label}
+            </a>
+          ))}
+        </div>
+
         <p className="text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground/60">
           © {new Date().getFullYear()} Mia&apos;s Caffé · Mays Landing, NJ
         </p>
