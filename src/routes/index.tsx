@@ -72,6 +72,17 @@ function Lobby() {
           <SectionHeading eyebrow="Order" title="Ready to order?">
             Call us directly, or have your favorites delivered.
           </SectionHeading>
+          <div className="flex flex-col items-center gap-4">
+            <Button asChild variant="luxe" size="2xl">
+              <Link to="/menu">
+                See the Full Menu
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+            <p className="text-center text-xs uppercase tracking-[0.25em] text-muted-foreground">
+              Breakfast · Lunch · Dinner · Sushi Fri–Sun
+            </p>
+          </div>
           <div className="grid gap-4 md:grid-cols-3">
             <OrderCard
               href={CAFE.phoneHref}
