@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Public site data (menu, lobby video path) loads once via the root route loader (`siteContentQuery` in src/lib/site.functions.ts); components read it with `useSuspenseQuery`. Why: one fetch shared by header, pages and admin panel.
+- Admin writes go through server functions that check the `ADMIN_PASSCODE` secret on every call, then use the service-role client; tables have public SELECT only. Why: owner edits without accounts, nothing writable from the browser.
+- Lobby videos live in the private `cafe-videos` bucket (workspace blocks public buckets); the server returns a signed `/storage/v1/...` path that the browser prefixes with `VITE_SUPABASE_URL`. Uploads use signed upload URLs straight from the browser. Why: large phone videos bypass the server.
+- All colors/fonts/spacing come from tokens and `@utility` classes in src/styles.css (`section-luxe`, `container-luxe`, `card-luxe`, button variants `luxe`/`luxeOutline`/size `xl`).
