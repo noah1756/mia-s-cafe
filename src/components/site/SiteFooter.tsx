@@ -17,7 +17,12 @@ export function SiteFooter() {
           <a href={CAFE.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-primary">
             {CAFE.street}, {CAFE.cityLine}
           </a>
-          <a href={CAFE.phoneHref} className="text-foreground hover:text-primary">
+          <a
+            href={CAFE.phoneHref}
+            target="_blank"
+            rel="noreferrer"
+            className="text-foreground hover:text-primary"
+          >
             {CAFE.phoneDisplay}
           </a>
         </div>

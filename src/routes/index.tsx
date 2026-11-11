@@ -97,7 +97,6 @@ function Lobby() {
               title="Order on Grubhub"
               line="Browse & order online"
               sub="Pickup or delivery"
-              external
             />
             <OrderCard
               href={CAFE.links.ubereats}
@@ -105,7 +104,6 @@ function Lobby() {
               title="Order on Uber Eats"
               line="Get your favorites delivered"
               sub="To your door"
-              external
             />
           </div>
         </div>
@@ -172,7 +170,6 @@ function OrderCard({
   line,
   sub,
   featured,
-  external,
 }: {
   href: string;
   icon: React.ReactNode;
@@ -180,12 +177,12 @@ function OrderCard({
   line: string;
   sub: string;
   featured?: boolean;
-  external?: boolean;
 }) {
   return (
     <a
       href={href}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      target="_blank"
+      rel="noreferrer"
       className={
         featured
           ? "group flex flex-col items-center gap-3 rounded-2xl bg-gold p-7 text-center text-primary-foreground shadow-gold transition hover:brightness-110"

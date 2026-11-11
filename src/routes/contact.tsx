@@ -29,7 +29,12 @@ function ContactPage() {
 
       <section className="section-luxe">
         <div className="container-luxe grid gap-4 md:grid-cols-3">
-          <a href={CAFE.phoneHref} className="card-luxe flex flex-col items-center gap-3 p-7 text-center transition hover:border-primary/60">
+          <a
+            href={CAFE.phoneHref}
+            target="_blank"
+            rel="noreferrer"
+            className="card-luxe flex flex-col items-center gap-3 p-7 text-center transition hover:border-primary/60"
+          >
             <Phone className="h-6 w-6 text-primary" />
             <p className="eyebrow">Call</p>
             <p className="font-display text-3xl">{CAFE.phoneDisplay}</p>
