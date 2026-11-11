@@ -5,6 +5,11 @@ import { Button } from "@/components/ui/button";
 import { PageIntro } from "@/components/site/SectionHeading";
 import { CAFE } from "@/lib/site-data";
 
+const SOCIAL = [
+  { label: "Facebook", href: CAFE.links.facebook, Icon: Facebook, color: "#1877F2" },
+  { label: "Instagram", href: CAFE.links.instagram, Icon: Instagram, color: "#E1306C" },
+] as const;
+
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
