@@ -54,7 +54,7 @@ export function SiteFooter() {
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-primary/50 bg-background/60 px-4 text-xs font-medium uppercase tracking-[0.2em] text-foreground shadow-luxe transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground active:translate-y-0 active:scale-[0.98]"
+              className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-primary/50 bg-background/60 px-4 text-xs font-medium uppercase tracking-[0.2em] text-foreground transition hover:shadow-gold hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground active:translate-y-0 active:scale-[0.98]"
             >
               <Icon className="h-4 w-4 shrink-0" />
               {label}

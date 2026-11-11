@@ -140,51 +140,6 @@ function Lobby() {
         </div>
       </section>
 
-      {/* Find us — directions, hours, map at the bottom */}
-      <section className="section-luxe">
-        <div className="container-luxe flex flex-col items-center gap-8 text-center">
-          <SectionHeading eyebrow="Find us" script="Come say hola" title="Directions & hours" />
-          <div className="grid w-full max-w-3xl gap-4 sm:grid-cols-2">
-            <a
-              href={CAFE.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="card-luxe flex flex-col items-center gap-2 p-7 transition hover:border-primary/60"
-            >
-              <MapPin className="h-5 w-5 text-primary" />
-              <p className="font-display text-2xl">{CAFE.street}</p>
-              <p className="text-sm text-muted-foreground">{CAFE.cityLine}</p>
-              <p className="mt-1 text-xs text-muted-foreground">Free street parking</p>
-            </a>
-            <div className="card-luxe flex flex-col items-center gap-3 p-7">
-              <Clock className="h-5 w-5 text-primary" />
-              {CAFE.hours.map((h) => (
-                <p key={h.days} className="flex flex-col gap-0.5">
-                  <span className="text-xs uppercase tracking-[0.25em] text-muted-foreground">{h.days}</span>
-                  <span className="font-display text-xl">{h.time}</span>
-                </p>
-              ))}
-            </div>
-          </div>
-          <div className="card-luxe w-full max-w-3xl overflow-hidden p-1.5">
-            <iframe
-              title="Map to Mia's Caffé"
-              src={CAFE.mapsEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-72 w-full rounded-xl border-0 grayscale invert-[0.9] hue-rotate-180"
-            />
-          </div>
-          <div className="flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
-            <Button asChild variant="luxe" size="xl">
-              <a href={CAFE.mapsUrl} target="_blank" rel="noreferrer">Get Directions</a>
-            </Button>
-            <Button asChild variant="luxeOutline" size="xl">
-              <a href={CAFE.phoneHref}>Call {CAFE.phoneDisplay}</a>
-            </Button>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
