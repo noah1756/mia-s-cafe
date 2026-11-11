@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Phone, ShoppingBag, Bike, Star } from "lucide-react";
+import { Phone, ShoppingBag, Bike, Star, ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/site/HeroMedia";
@@ -144,8 +144,11 @@ function Lobby() {
             })}
           </div>
           <div className="flex justify-center">
-            <Button asChild variant="luxeOutline" size="xl">
-              <Link to="/menu">See the Full Menu</Link>
+            <Button asChild variant="luxe" size="2xl">
+              <Link to="/menu">
+                See the Full Menu
+                <ArrowRight className="h-5 w-5" />
+              </Link>
             </Button>
           </div>
         </div>
