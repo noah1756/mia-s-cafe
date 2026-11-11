@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Phone, ShoppingBag, Bike, Star, MapPin, Clock } from "lucide-react";
+import { Phone, ShoppingBag, Bike, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/site/HeroMedia";
@@ -139,7 +139,6 @@ function Lobby() {
           </div>
         </div>
       </section>
-
     </>
   );
 }
