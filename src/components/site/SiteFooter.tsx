@@ -35,7 +35,7 @@ export function SiteFooter() {
             src={CAFE.mapsEmbed}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-56 w-full rounded-xl border-0 grayscale invert-[0.9] hue-rotate-180 sm:h-64"
+            className="h-56 w-full rounded-xl border-0 sm:h-64"
           />
         </div>
         <a
