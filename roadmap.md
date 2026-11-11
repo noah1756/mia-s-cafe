@@ -7,3 +7,7 @@
 - [ ] Gallery photos — left empty until owner sends them (blocked on owner)
 - [ ] Real Facebook/Instagram/Grubhub/Uber Eats links (blocked on owner)
 - [ ] Real menu items/prices — starter menu is placeholder; owner edits in admin (owner)
+- [ ] Tighten spacing site-wide (owner: too spaced out)
+- [ ] Lobby: food photos interleaved between reviews
+- [ ] Lobby: directions/location/hours/map as the bottom section
+- [ ] Fix cut-off gold script lettering everywhere
