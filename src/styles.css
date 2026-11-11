@@ -42,6 +42,8 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-ember: var(--ember);
   --color-ember-foreground: var(--ember-foreground);
+  --color-monarch: var(--monarch);
+  --color-monarch-vein: var(--monarch-vein);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -82,6 +84,8 @@
   --accent-foreground: oklch(0.95 0.018 85);
   --ember: oklch(0.56 0.19 27);
   --ember-foreground: oklch(0.97 0.01 85);
+  --monarch: oklch(0.7 0.16 52);
+  --monarch-vein: oklch(0.11 0.01 45);
   --destructive: oklch(0.6 0.2 25);
   --destructive-foreground: oklch(0.97 0.01 85);
   --border: oklch(0.95 0.02 85 / 0.12);
