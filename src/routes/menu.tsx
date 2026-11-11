@@ -34,23 +34,6 @@ function MenuPage() {
         Ask about today&apos;s specials board.
       </PageIntro>
 
-      {groups.length > 1 && (
-        <nav aria-label="Menu sections" className="border-b border-border py-6">
-          <ul className="container-luxe flex max-w-3xl flex-wrap justify-center gap-2">
-            {groups.map((g) => (
-              <li key={g.category}>
-                <a
-                  href={`#${slug(g.category)}`}
-                  className="inline-flex h-9 items-center rounded-full border border-border px-4 text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground transition hover:border-primary hover:text-primary"
-                >
-                  {g.category}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-
       <section className="section-luxe">
         <div className="container-luxe flex max-w-3xl flex-col gap-14">
           {data.error && <p className="text-center text-muted-foreground">{data.error}</p>}
