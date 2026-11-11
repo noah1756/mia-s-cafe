@@ -11,10 +11,10 @@ export const CAFE = {
     { days: "Friday – Sunday", time: "7:00 AM – 8:30 PM" },
   ],
   links: {
-    grubhub: "https://www.grubhub.com/search?queryText=Mia%27s%20Cafe%20Mays%20Landing",
-    ubereats: "https://www.ubereats.com/search?q=Mia%27s%20Cafe%20Mays%20Landing",
-    facebook: "https://www.facebook.com/search/top?q=Mia%27s%20Cafe%20Mays%20Landing",
-    instagram: "https://www.instagram.com/explore/search/keyword/?q=mias%20cafe%20mays%20landing",
+    grubhub: "https://www.grubhub.com/restaurant/mias-cafe-6019-main-street-mays-landing/14484848",
+    ubereats: "https://www.ubereats.com/store/mias-cafe/rDB69AAUU8ulxxTc59pVrg",
+    facebook: "https://www.facebook.com/p/Mias-Cafe-100087103322890/",
+    instagram: "https://www.instagram.com/mias_cafe6019/",
   },
 } as const;
 
