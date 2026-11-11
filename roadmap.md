@@ -11,3 +11,4 @@
 - [x] Lobby: food photos interleaved between reviews
 - [x] Lobby: directions/location/hours/map as the bottom section
 - [x] Fix cut-off gold script lettering everywhere
+- [x] Real Mia's logo lettering; map + button-style Facebook/Instagram in footer; removed duplicate home directions section
