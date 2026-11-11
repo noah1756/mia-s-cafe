@@ -46,16 +46,16 @@ function Lobby() {
   return (
     <>
       {/* Hero — owner's looping video (water photo until one is uploaded) */}
-      <section className="relative isolate flex min-h-[calc(100svh-7rem)] items-end overflow-hidden">
+      <section className="relative isolate flex min-h-[calc(88svh-7rem)] items-end overflow-hidden">
         <HeroMedia src={videoSrc} />
         <div className="absolute inset-0 bg-hero-fade" aria-hidden />
-        <div className="container-luxe relative flex flex-col items-center gap-8 pb-24 pt-40 text-center animate-rise">
+        <div className="container-luxe relative flex flex-col items-center gap-6 pb-16 pt-28 text-center animate-rise">
           <p className="eyebrow">Mays Landing · New Jersey</p>
           <Logo size="lg" />
           <p className="max-w-md font-display text-2xl italic leading-snug text-foreground/90 sm:text-3xl">
             A Latina family kitchen — breakfast to dinner, any time of day.
           </p>
-          <div className="mt-4 flex w-full max-w-sm flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
+          <div className="mt-2 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
             <Button asChild variant="luxe" size="xl">
               <Link to="/menu">View the Menu</Link>
             </Button>
@@ -68,11 +68,11 @@ function Lobby() {
 
       {/* Ready to order */}
       <section className="section-luxe">
-        <div className="container-luxe flex flex-col gap-16">
+        <div className="container-luxe flex flex-col gap-10">
           <SectionHeading eyebrow="Order" title="Ready to order?">
             Call us directly, or have your favorites delivered.
           </SectionHeading>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3">
             <OrderCard
               href={CAFE.phoneHref}
               icon={<Phone className="h-5 w-5" />}
@@ -101,29 +101,36 @@ function Lobby() {
         </div>
       </section>
 
-      {/* Signature plates */}
+      {/* Reviews with the owner's food photos between them */}
       <section className="section-luxe border-y border-border bg-card/30">
-        <div className="container-luxe flex flex-col gap-16">
-          <SectionHeading eyebrow="From our kitchen" script="Signature" title="Plates worth the drive" />
-          <div className="grid gap-14 md:grid-cols-3 md:gap-8">
-            {PLATES.map((p) => (
-              <figure key={p.name} className="flex flex-col gap-6">
-                <div className="card-luxe overflow-hidden p-2">
-                  <img
-                    src={p.src}
-                    alt={p.name}
-                    loading="lazy"
-                    width={742}
-                    height={600}
-                    className="aspect-[4/5] w-full rounded-xl object-cover"
-                  />
+        <div className="container-luxe flex max-w-2xl flex-col gap-10">
+          <SectionHeading eyebrow="Guest words" title="Loved in Mays Landing" />
+          <div className="flex flex-col gap-6">
+            {REVIEWS.map((r, i) => {
+              const plate = PLATES[i];
+              return (
+                <div key={r.name} className="flex flex-col gap-6">
+                  <ReviewCard review={r} />
+                  {plate && i < REVIEWS.length - 1 && (
+                    <figure className="flex flex-col gap-3">
+                      <div className="card-luxe overflow-hidden p-1.5">
+                        <img
+                          src={plate.src}
+                          alt={plate.name}
+                          loading="lazy"
+                          width={742}
+                          height={556}
+                          className="aspect-[4/3] w-full rounded-xl object-cover"
+                        />
+                      </div>
+                      <figcaption className="text-center text-xs uppercase tracking-[0.25em] text-muted-foreground">
+                        <span className="text-foreground">{plate.name}</span> · {plate.note}
+                      </figcaption>
+                    </figure>
+                  )}
                 </div>
-                <figcaption className="flex flex-col items-center gap-2 text-center">
-                  <span className="font-display text-2xl">{p.name}</span>
-                  <span className="text-sm text-muted-foreground">{p.note}</span>
-                </figcaption>
-              </figure>
-            ))}
+              );
+            })}
           </div>
           <div className="flex justify-center">
             <Button asChild variant="luxeOutline" size="xl">
@@ -133,57 +140,69 @@ function Lobby() {
         </div>
       </section>
 
-      {/* Reviews */}
+      {/* Find us — directions, hours, map at the bottom */}
       <section className="section-luxe">
-        <div className="container-luxe flex flex-col gap-16">
-          <SectionHeading eyebrow="Guest words" title="Loved in Mays Landing" />
-          <div className="grid gap-8 md:grid-cols-2">
-            {REVIEWS.map((r) => (
-              <blockquote key={r.name} className="card-luxe flex flex-col gap-6 p-8 sm:p-10">
-                <div className="flex gap-1 text-primary" aria-label={`${r.stars} out of 5 stars`}>
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className={i < r.stars ? "h-4 w-4 fill-current" : "h-4 w-4 opacity-30"} />
-                  ))}
-                </div>
-                <p className="font-display text-xl italic leading-relaxed text-foreground/90">
-                  &ldquo;{r.text}&rdquo;
-                </p>
-                <footer className="mt-auto flex flex-wrap items-baseline justify-between gap-2 border-t border-border pt-5 text-xs uppercase tracking-[0.25em]">
-                  <span className="text-foreground">{r.name}</span>
-                  <span className="text-muted-foreground">{r.when}</span>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Visit */}
-      <section className="section-luxe border-t border-border bg-card/30">
-        <div className="container-luxe flex flex-col items-center gap-12 text-center">
-          <SectionHeading eyebrow="Visit" script="Come say hola" title="Open seven days a week" />
-          <div className="grid w-full max-w-3xl gap-6 sm:grid-cols-2">
-            <div className="card-luxe flex flex-col items-center gap-4 p-8">
+        <div className="container-luxe flex flex-col items-center gap-8 text-center">
+          <SectionHeading eyebrow="Find us" script="Come say hola" title="Directions & hours" />
+          <div className="grid w-full max-w-3xl gap-4 sm:grid-cols-2">
+            <a
+              href={CAFE.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="card-luxe flex flex-col items-center gap-2 p-7 transition hover:border-primary/60"
+            >
               <MapPin className="h-5 w-5 text-primary" />
               <p className="font-display text-2xl">{CAFE.street}</p>
               <p className="text-sm text-muted-foreground">{CAFE.cityLine}</p>
-            </div>
-            <div className="card-luxe flex flex-col items-center gap-4 p-8">
+              <p className="mt-1 text-xs text-muted-foreground">Free street parking</p>
+            </a>
+            <div className="card-luxe flex flex-col items-center gap-3 p-7">
               <Clock className="h-5 w-5 text-primary" />
               {CAFE.hours.map((h) => (
-                <p key={h.days} className="flex flex-col gap-1">
+                <p key={h.days} className="flex flex-col gap-0.5">
                   <span className="text-xs uppercase tracking-[0.25em] text-muted-foreground">{h.days}</span>
                   <span className="font-display text-xl">{h.time}</span>
                 </p>
               ))}
             </div>
           </div>
-          <Button asChild variant="luxe" size="xl">
-            <Link to="/contact">Directions & Contact</Link>
-          </Button>
+          <div className="card-luxe w-full max-w-3xl overflow-hidden p-1.5">
+            <iframe
+              title="Map to Mia's Caffé"
+              src={CAFE.mapsEmbed}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-72 w-full rounded-xl border-0 grayscale invert-[0.9] hue-rotate-180"
+            />
+          </div>
+          <div className="flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+            <Button asChild variant="luxe" size="xl">
+              <a href={CAFE.mapsUrl} target="_blank" rel="noreferrer">Get Directions</a>
+            </Button>
+            <Button asChild variant="luxeOutline" size="xl">
+              <a href={CAFE.phoneHref}>Call {CAFE.phoneDisplay}</a>
+            </Button>
+          </div>
         </div>
       </section>
     </>
+  );
+}
+
+function ReviewCard({ review: r }: { review: (typeof REVIEWS)[number] }) {
+  return (
+    <blockquote className="card-luxe flex flex-col gap-4 p-6 sm:p-8">
+      <div className="flex gap-1 text-primary" aria-label={`${r.stars} out of 5 stars`}>
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star key={i} className={i < r.stars ? "h-4 w-4 fill-current" : "h-4 w-4 opacity-30"} />
+        ))}
+      </div>
+      <p className="font-display text-xl italic leading-relaxed text-foreground/90">&ldquo;{r.text}&rdquo;</p>
+      <footer className="flex flex-wrap items-baseline justify-between gap-2 border-t border-border pt-4 text-xs uppercase tracking-[0.25em]">
+        <span className="text-foreground">{r.name}</span>
+        <span className="text-muted-foreground">{r.when}</span>
+      </footer>
+    </blockquote>
   );
 }
 
@@ -210,8 +229,8 @@ function OrderCard({
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       className={
         featured
-          ? "group flex flex-col items-center gap-4 rounded-2xl bg-gold p-10 text-center text-primary-foreground shadow-gold transition hover:brightness-110"
-          : "card-luxe group flex flex-col items-center gap-4 p-10 text-center transition hover:border-primary/60"
+          ? "group flex flex-col items-center gap-3 rounded-2xl bg-gold p-7 text-center text-primary-foreground shadow-gold transition hover:brightness-110"
+          : "card-luxe group flex flex-col items-center gap-3 p-7 text-center transition hover:border-primary/60"
       }
     >
       <span className={featured ? "" : "text-primary"}>{icon}</span>
