@@ -1,14 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Facebook, Instagram, Phone, MapPin, Clock } from "lucide-react";
+import { Phone, MapPin, Clock } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { PageIntro } from "@/components/site/SectionHeading";
 import { CAFE } from "@/lib/site-data";
-
-const SOCIAL = [
-  { label: "Facebook", href: CAFE.links.facebook, Icon: Facebook, color: "#1877F2" },
-  { label: "Instagram", href: CAFE.links.instagram, Icon: Instagram, color: "#E1306C" },
-] as const;
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -59,39 +53,6 @@ function ContactPage() {
                 <span className="font-display text-xl">{h.time}</span>
               </p>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-16 sm:pb-24">
-        <div className="container-luxe flex flex-col gap-8">
-          <div className="card-luxe overflow-hidden p-2">
-            <iframe
-              title="Map to Mia's Caffé"
-              src={CAFE.mapsEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-80 w-full rounded-xl border-0 sm:h-[28rem]"
-            />
-          </div>
-          <div className="flex flex-col items-center gap-4">
-            <Button asChild variant="luxe" size="xl">
-              <a href={CAFE.mapsUrl} target="_blank" rel="noreferrer">Get Directions</a>
-            </Button>
-            <div className="grid w-full max-w-sm grid-cols-2 gap-3">
-              {SOCIAL.map(({ label, href, Icon, color }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-primary/50 bg-background/60 px-4 text-xs font-medium uppercase tracking-[0.2em] text-foreground transition hover:shadow-gold hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-primary-foreground active:translate-y-0 active:scale-[0.98]"
-                >
-                  <Icon className="h-5 w-5 shrink-0" style={{ color }} />
-                  {label}
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       </section>
