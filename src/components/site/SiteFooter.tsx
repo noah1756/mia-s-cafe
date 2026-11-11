@@ -3,8 +3,8 @@ import { CAFE } from "@/lib/site-data";
 import { Logo } from "./Logo";
 
 const SOCIAL = [
-  { label: "Facebook", href: CAFE.links.facebook, Icon: Facebook },
-  { label: "Instagram", href: CAFE.links.instagram, Icon: Instagram },
+  { label: "Facebook", href: CAFE.links.facebook, Icon: Facebook, color: "#1877F2" },
+  { label: "Instagram", href: CAFE.links.instagram, Icon: Instagram, color: "#E1306C" },
 ] as const;
 
 export function SiteFooter() {
@@ -48,7 +48,7 @@ export function SiteFooter() {
         </a>
 
         <div className="grid w-full max-w-sm grid-cols-2 gap-3">
-          {SOCIAL.map(({ label, href, Icon }) => (
+          {SOCIAL.map(({ label, href, Icon, color }) => (
             <a
               key={label}
               href={href}
