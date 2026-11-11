@@ -79,7 +79,7 @@ function Lobby() {
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </Button>
-            <p className="text-center text-xs uppercase tracking-[0.25em] text-muted-foreground">
+            <p className="text-center text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
               Breakfast · Lunch · Dinner · Sushi Fri–Sun
             </p>
           </div>
