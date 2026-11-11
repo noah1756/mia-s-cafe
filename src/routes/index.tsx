@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Phone, ShoppingBag, Bike, Star, ArrowRight } from "lucide-react";
+import { Phone, ShoppingBag, Bike, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/site/HeroMedia";
@@ -56,11 +56,21 @@ function Lobby() {
             A Latina family kitchen — breakfast to dinner, any time of day.
           </p>
           <div className="mt-2 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
-            <Button asChild variant="luxe" size="xl">
+            <Button
+              asChild
+              variant="luxe"
+              size="xl"
+              className="h-16 px-10 text-[0.78rem] tracking-[0.3em] sm:h-[4.25rem]"
+            >
               <Link to="/menu">View the Menu</Link>
             </Button>
-            <Button asChild variant="luxeOutline" size="xl">
-              <a href={CAFE.phoneHref}>Call to Order</a>
+            <Button
+              asChild
+              variant="luxeOutline"
+              size="xl"
+              className="h-16 px-10 text-[0.78rem] tracking-[0.3em] sm:h-[4.25rem]"
+            >
+              <Link to="/about">About Us</Link>
             </Button>
           </div>
         </div>
@@ -72,17 +82,6 @@ function Lobby() {
           <SectionHeading eyebrow="Order" title="Ready to order?">
             Call us directly, or have your favorites delivered.
           </SectionHeading>
-          <div className="flex flex-col items-center gap-4">
-            <Button asChild variant="luxe" size="2xl">
-              <Link to="/menu">
-                See the Full Menu
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            </Button>
-            <p className="text-center text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
-              Breakfast · Lunch · Dinner · Sushi Fri–Sun
-            </p>
-          </div>
           <div className="grid gap-4 md:grid-cols-3">
             <OrderCard
               href={CAFE.phoneHref}
@@ -142,14 +141,6 @@ function Lobby() {
                 </div>
               );
             })}
-          </div>
-          <div className="flex justify-center">
-            <Button asChild variant="luxe" size="2xl">
-              <Link to="/menu">
-                See the Full Menu
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            </Button>
           </div>
         </div>
       </section>
