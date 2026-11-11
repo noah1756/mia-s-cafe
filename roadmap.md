@@ -6,7 +6,7 @@
 - [x] Owner set admin passcode
 - [ ] Gallery photos — left empty until owner sends them (blocked on owner)
 - [ ] Real Facebook/Instagram/Grubhub/Uber Eats links (blocked on owner)
-- [ ] Real menu items/prices — starter menu is placeholder; owner edits in admin (owner)
+- [x] Real menu loaded from owner file (90 items)
 - [x] Tighten spacing site-wide (owner: too spaced out)
 - [x] Lobby: food photos interleaved between reviews
 - [x] Lobby: directions/location/hours/map as the bottom section

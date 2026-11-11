@@ -34,9 +34,9 @@ export const Route = createFileRoute("/")({
 });
 
 const PLATES = [
-  { src: chilaquiles.url, name: "Chilaquiles", note: "Fried egg, crema, queso fresco" },
-  { src: omelette.url, name: "The Omelette", note: "Home fries, peppers, pico de gallo" },
-  { src: quesadilla.url, name: "Quesadilla", note: "Fresh herbs & house salsa" },
+  { src: chilaquiles.url, name: "Huevos Rancheros", note: "Breakfast specials" },
+  { src: omelette.url, name: "Three-Egg Omelets", note: "With home fries & toast" },
+  { src: quesadilla.url, name: "Quesadillas", note: "Authentic Mexican kitchen" },
 ];
 
 function Lobby() {
