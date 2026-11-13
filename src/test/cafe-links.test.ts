@@ -22,4 +22,14 @@ describe("Café contact links", () => {
     );
     expect(CAFE.links.instagram).toBe("https://www.instagram.com/mias_cafe6019/");
   });
+
+  // The map is the free keyless embed, and the button below it opens directions directly.
+  it("embeds the free keyless Google Maps page and links straight to directions", () => {
+    expect(CAFE.mapsEmbed).toContain("output=embed");
+    expect(CAFE.mapsEmbed).not.toContain("key=");
+    expect(CAFE.mapsEmbed).toContain("6019+Main+St");
+    expect(CAFE.mapsDirectionsUrl).toBe(
+      "https://www.google.com/maps/dir/?api=1&destination=6019+Main+St+Mays+Landing+NJ+08330",
+    );
+  });
 });

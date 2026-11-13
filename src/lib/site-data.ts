@@ -5,7 +5,12 @@ export const CAFE = {
   street: "6019 Main St",
   cityLine: "Mays Landing, NJ 08330",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=6019+Main+St+Mays+Landing+NJ+08330",
-  mapsEmbed: "https://www.google.com/maps?q=6019+Main+St,+Mays+Landing,+NJ+08330&output=embed",
+  // Keyless, free Google Maps embed: the plain ?q=...&output=embed page, no Maps JavaScript API.
+  mapsEmbed:
+    "https://www.google.com/maps?q=6019+Main+St,+Mays+Landing,+NJ+08330&z=16&hl=en&output=embed",
+  // Opens Google Maps straight into the directions screen so a phone visitor can start navigating.
+  mapsDirectionsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=6019+Main+St+Mays+Landing+NJ+08330",
   hours: [
     { days: "Monday – Thursday", time: "7:00 AM – 5:00 PM" },
     { days: "Friday – Sunday", time: "7:00 AM – 8:30 PM" },
