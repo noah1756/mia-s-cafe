@@ -1,5 +1,6 @@
 import { Facebook, Instagram, MapPin } from "lucide-react";
 import { CAFE } from "@/lib/site-data";
+import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 
 const SOCIAL = [
