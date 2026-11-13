@@ -1,5 +1,6 @@
 import { Facebook, Instagram, MapPin } from "lucide-react";
 import { CAFE } from "@/lib/site-data";
+import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 
 const SOCIAL = [
@@ -43,14 +44,11 @@ export function SiteFooter() {
             className="h-56 w-full rounded-xl border-0 sm:h-64"
           />
         </div>
-        <a
-          href={CAFE.mapsUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-primary hover:text-primary-glow"
-        >
-          <MapPin className="h-4 w-4" /> Get directions
-        </a>
+        <Button asChild variant="luxeOutline" size="2xl" className="max-w-sm">
+          <a href={CAFE.mapsDirectionsUrl} target="_blank" rel="noreferrer">
+            <MapPin className="h-5 w-5" /> Get Directions
+          </a>
+        </Button>
 
         <div className="grid w-full max-w-sm grid-cols-2 gap-3">
           {SOCIAL.map(({ label, href, Icon, color }) => (
