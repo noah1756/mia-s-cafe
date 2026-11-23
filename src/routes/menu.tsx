@@ -4,15 +4,15 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { PageIntro } from "@/components/site/SectionHeading";
 import { siteContentQuery } from "@/lib/site.functions";
-import { CAFE, CATEGORY_NOTES, groupMenu } from "@/lib/site-data";
+import { CAFE, CATEGORY_NOTES, MENU_POLICIES, groupMenu } from "@/lib/site-data";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
       { title: "Menu — Mia's Caffé, Mays Landing NJ" },
-      { name: "description", content: "Breakfast, lunch, dinner and an authentic Mexican kitchen at Mia's Caffé in Mays Landing, NJ. Sushi Friday–Sunday." },
+      { name: "description", content: "The menu at Mia's Caffé in Mays Landing, NJ: all-day breakfast, sandwiches, burgers, salads, Mexican main plates, tacos and more." },
       { property: "og:title", content: "The Menu at Mia's Caffé" },
-      { property: "og:description", content: "Omelets, burgers, salads, fajitas, quesadillas, tres leches and more." },
+      { property: "og:description", content: "All-day breakfast, omelets, burgers, salads, fajitas, birria, tacos and more." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -31,7 +31,7 @@ function MenuPage() {
   return (
     <>
       <PageIntro eyebrow="Breakfast · Lunch · Dinner" script="Menu" title="Fresh food, classic favorites & authentic Mexican cuisine">
-        Ask about today&apos;s specials board.
+        Breakfast is served all day!
       </PageIntro>
 
       <section className="section-luxe">
@@ -53,9 +53,9 @@ function MenuPage() {
                 {group.items.map((item) => (
                   <li
                     key={item.id}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 border-b border-border py-5"
+                     className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 border-b border-border py-5"
                   >
-                    <span className="min-w-0 font-display text-2xl leading-tight">{item.name}</span>
+                    <span className="min-w-0 break-words font-display text-2xl leading-tight">{item.name}</span>
                     <span className="shrink-0 font-display text-2xl text-primary tabular-nums">{item.price}</span>
                     {item.description && (
                       <span className="col-span-2 text-sm leading-relaxed text-muted-foreground">
@@ -67,6 +67,9 @@ function MenuPage() {
               </ul>
             </div>
           ))}
+          <div className="flex flex-col gap-2 border-t border-border pt-6 text-center text-sm text-muted-foreground">
+            {MENU_POLICIES.map((policy) => <p key={policy}>{policy}</p>)}
+          </div>
         </div>
       </section>
 

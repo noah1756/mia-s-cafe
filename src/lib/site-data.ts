@@ -24,33 +24,56 @@ export const CAFE = {
 } as const;
 
 export const MENU_CATEGORIES = [
-  "Hot & Cold Beverages",
-  "Breakfast Specials & Platters",
+  "Breakfast Specials",
   "Breakfast Sandwiches",
-  "Three-Egg Omelets",
-  "Griddle Sweets",
-  "Breakfast Sides & Meats",
-  "Appetizers & Quick Bites",
-  "Fresh Salads",
-  "Lunch & Dinner",
+  "Meats",
+  "Sides",
+  "Omelets",
+  "Buttermilk Pancakes",
+  "Breakfast Platters",
+  "Waffles",
+  "French Toast",
+  "From Our Bakery",
+  "Appetizers",
+  "Sandwiches",
+  "Wraps",
   "Burgers",
-  "Hot Subs, Cold Subs & Paninis",
-  "Authentic Mexican Kitchen",
-  "Sizzling Fajitas",
-  "Bakery Counter & Desserts",
-  "Sushi",
+  "Salads",
+  "Hot Subs",
+  "Cold Subs",
+  "Cold Beverages",
+  "Hot Beverages",
+  "Main Plates",
+  "Platters",
+  "Nachos",
+  "Fajitas",
+  "Tacos",
+  "Taco Salad",
 ] as const;
 
 /** Short notes printed under a menu section heading. */
 export const CATEGORY_NOTES: Record<string, string> = {
-  "Hot & Cold Beverages": "You are welcome to bring your own beverages!",
-  "Three-Egg Omelets": "Served with home fries & toast.",
-  Burgers: "Served with French fries.",
-  Sushi: "Only on Friday – Sunday. Ask about today's rolls.",
+  "Breakfast Specials": "Breakfast is served all day!",
+  "Breakfast Sandwiches": "Served on a bagel, croissant, Kaiser roll or toast. Add extra meat: $2.00.",
+  Omelets: "All omelets are made with 3 extra-large eggs and served with home fries & toast. Add egg whites: $1.95; add turkey products: $1.00; add cheese: $1.00.",
+  "Buttermilk Pancakes": "Add fruit for $2.25.",
+  "French Toast": "Add fruit: $2.25.",
+  Sandwiches: "Served with French fries.",
+  Wraps: "Served with French fries.",
+  Burgers: "Served with fries.",
+  "Hot Subs": "All hot subs are served with French fries.",
+  "Cold Subs": "All sandwiches are served with soup of the day.",
+  Nachos: "Lettuce, tomato, beans, sour cream, queso fresco, jalapeño, guacamole.",
+  Fajitas: "Green peppers, onions, tomato, corn tortilla.",
+  Tacos: "Choice of meat, cilantro & onion.",
+  "Taco Salad": "Lettuce, tomato, onions, corn, olives & avocado.",
 };
 
-/** Sections shown even with no items listed yet. */
-const ALWAYS_SHOWN = new Set(["Sushi"]);
+export const MENU_POLICIES = [
+  "All prices subject to change.",
+  "One credit card only.",
+  "One check per table.",
+] as const;
 
 export type MenuItem = {
   id: string;
@@ -72,7 +95,7 @@ export function groupMenu(items: MenuItem[]): { category: string; items: MenuIte
         .filter((i) => i.category === category)
         .sort((a, b) => a.sort_order - b.sort_order),
     }))
-    .filter((g) => g.items.length > 0 || ALWAYS_SHOWN.has(g.category));
+    .filter((g) => g.items.length > 0);
 }
 
 export const REVIEWS = [
