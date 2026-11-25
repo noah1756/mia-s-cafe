@@ -19,16 +19,16 @@ describe("menu grouping", () => {
   const item = (category: string, name: string, sort_order: number): MenuItem => ({
     id: name, category, name, price: "$1", description: "", sort_order,
   });
-  it("always lists the Friday–Sunday sushi section, even before items are added", () => {
-    expect(groupMenu([]).map((g) => g.category)).toEqual(["Sushi"]);
+  it("omits empty sections", () => {
+    expect(groupMenu([])).toEqual([]);
   });
   it("keeps the house category order and sorts items within each", () => {
     const groups = groupMenu([
       item("Burgers", "Cheeseburger", 1),
-      item("Hot & Cold Beverages", "Hot Tea", 2),
-      item("Hot & Cold Beverages", "House-Brewed Coffee", 1),
+      item("Breakfast Specials", "Huevos Rancheros", 2),
+      item("Breakfast Specials", "Eggs Benedict", 1),
     ]);
-    expect(groups.map((g) => g.category)).toEqual(["Hot & Cold Beverages", "Burgers", "Sushi"]);
-    expect(groups[0]?.items.map((i) => i.name)).toEqual(["House-Brewed Coffee", "Hot Tea"]);
+    expect(groups.map((g) => g.category)).toEqual(["Breakfast Specials", "Burgers"]);
+    expect(groups[0]?.items.map((i) => i.name)).toEqual(["Eggs Benedict", "Huevos Rancheros"]);
   });
 });
