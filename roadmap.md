@@ -12,4 +12,4 @@
 - [x] Lobby: directions/location/hours/map as the bottom section
 - [x] Fix cut-off gold script lettering everywhere
 - [x] Real Mia's logo lettering; map + button-style Facebook/Instagram in footer; removed duplicate home directions section
-- [ ] Replace the entire old menu with all items, prices and notes from the owner's three new menu photos; verify no old-only content remains.
+- [x] Replace the entire old menu with all items, prices and notes from the owner's three new menu photos; verify no old-only content remains.
