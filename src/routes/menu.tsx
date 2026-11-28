@@ -7,6 +7,8 @@ import { siteContentQuery } from "@/lib/site.functions";
 import { CAFE, CATEGORY_NOTES, MENU_POLICIES, groupMenu } from "@/lib/site-data";
 
 export const Route = createFileRoute("/menu")({
+  // The Menu is the main destination; keep its component eager so tab taps render immediately.
+  codeSplitGroupings: [],
   head: () => ({
     meta: [
       { title: "Menu — Mia's Caffé, Mays Landing NJ" },
