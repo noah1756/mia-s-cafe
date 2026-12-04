@@ -30,8 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Public site data (menu, lobby video path) loads once via the root route loader (`siteContentQuery` in src/lib/site.functions.ts); components read it with `useSuspenseQuery`. Why: one fetch shared by header, pages and admin panel.
-- Admin writes go through server functions that check the `ADMIN_PASSCODE` secret on every call, then use the service-role client; tables have public SELECT only. Why: owner edits without accounts, nothing writable from the browser.
-- Lobby videos live in the private `cafe-videos` bucket (workspace blocks public buckets); the server returns a signed `/storage/v1/...` path that the browser prefixes with `VITE_SUPABASE_URL`. Uploads use signed upload URLs straight from the browser. Why: large phone videos bypass the server.
+- Public site data (menu, lobby video path) loads once via the root route loader (`siteContentQuery` in src/lib/site.functions.ts); components read it with `useSuspenseQuery`. Why: one fetch shared by the header and pages.
+- Lobby videos live in the private `cafe-videos` bucket (workspace blocks public buckets); the server returns a signed `/storage/v1/...` path that the browser prefixes with `VITE_SUPABASE_URL`. Why: visitors can play the selected video without exposing the bucket.
 - All colors/fonts/spacing come from tokens and `@utility` classes in src/styles.css (`section-luxe`, `container-luxe`, `card-luxe`, button variants `luxe`/`luxeOutline`/size `xl`).
-- Full menu replacements delete existing database rows and insert the new transcription atomically; photo-derived fixtures are verification-only, never runtime fallback data. Why: old dishes cannot leak into the new menu and owner edits remain authoritative.
+- Full menu replacements delete existing database rows and insert the new transcription atomically; photo-derived fixtures are verification-only, never runtime fallback data. Why: old dishes cannot leak into the new menu.

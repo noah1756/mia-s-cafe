@@ -14,7 +14,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { AdminGear } from "@/components/admin/AdminPanel";
 import { Toaster } from "@/components/ui/sonner";
 import { siteContentQuery } from "@/lib/site.functions";
 
@@ -142,7 +141,6 @@ function RootComponent() {
         </main>
         <SiteFooter />
       </div>
-      <AdminGear />
       <Toaster position="top-center" theme="dark" />
     </QueryClientProvider>
   );
