@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { LegalBanner } from "@/components/LegalBanner";
+
 import { Toaster } from "@/components/ui/sonner";
 import { siteContentQuery } from "@/lib/site.functions";
 
